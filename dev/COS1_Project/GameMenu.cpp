@@ -5,7 +5,7 @@
 #include <cstdlib>
 
 
-GameMenu::GameMenu() : m_isRunning(true)
+GameMenu::GameMenu() : m_isRunning(true), m_player(nullptr)
 {
 
 }
@@ -45,6 +45,25 @@ int GameMenu::getValidatedChoice(int minOption, int maxOption) const
 	}
 }
 
+std::string GameMenu::getValidatedName(const std::string& prompt) const
+{
+	std::string input;
+	while (true)
+	{
+		std::cout << prompt;
+		std::getline(std::cin, input);
+
+		// Trim leading space
+		size_t firstChar = input.find_first_not_of(" \t\r\n");
+		if (firstChar != std::string::npos)
+		{
+			input = input.substr(firstChar);
+			return input;
+		}
+		std::cout << "[!] Name cannot be empty. Please try again.\n";
+	}
+}
+
 void GameMenu::displayTitleBanner() const
 {
 	std::cout << AsciiArt::getTitleBanner() << "\n";
@@ -55,8 +74,57 @@ void GameMenu::startNewGame()
 	clearScreen();
 	std::cout << "=== Bringing your world to life ===\n\n";
 	std::cout << "[System] Initializing Tamer profile and starter creature...\n";
-	std::cout << "[System] Connect Player and Creature classes here\n";
 	pauseScreen();
+
+	clearScreen();
+	std::cout << "=============================================\n";
+	std::cout << "          WELCOME TO TAMER HAVEN\n";
+	std::cout << "=============================================\n\n";
+
+	std::string tamerName = getValidatedName("Enter your Tamer name: ");
+	m_player = std::make_unique<Player>(tamerName);
+
+	clearScreen();
+	std::cout << "Welcome, Tamer " << m_player->getName() << "!\n";
+	std::cout << "choose your starter partner to begin your journey:\n\n";
+	
+	// Preview the starter options
+	std::cout << "1. Magmora [Fire] - High Attack, Agile Striker\n";
+	std::cout << AsciiArt::getCreatureArt("Magmora") << "\n";
+
+	std::cout << "1. water [Water] - High HP, Sturdy Defender\n";
+	std::cout << AsciiArt::getCreatureArt("water") << "\n";
+
+	std::cout << "1. grass [Grass] - Balanced stats, Fast Runner\n";
+	std::cout << AsciiArt::getCreatureArt("grass") << "\n";
+
+	int starterChoice = getValidatedChoice(1, 3);
+	Creature starter = Creature::createStarter(starterChoice);
+
+	std::cout << "\nWould you like to give " << starter.getSpecies() << " a nickname?\n";
+	std::cout << "1. Yes\n";
+	std::cout << "2. No, keep default name\n";
+	int nickChoice = getValidatedChoice(1, 2);
+
+	if (nickChoice == 1)
+	{
+		std::string nickname = getValidatedName("What would you like to name it?\n");
+		starter.setName(nickname);
+	}
+
+	m_player->addCreature(starter);
+
+	clearScreen();
+	std::cout << "=== ADVENTURE READY ===\n\n";
+	m_player->displayInventory();
+	std::cout << "\n";
+	if (m_player->getActiveCreature() != nullptr)
+	{
+		m_player->getActiveCreature()->displayStatusCard();
+	}
+	std::cout << "\n[System] Next Milestone: Enter the camp!";
+	std::cout << "\nPress Enter to return to the Main Menu...";
+	std::cin.get();
 }
 
 void GameMenu::loadSavedGame()
