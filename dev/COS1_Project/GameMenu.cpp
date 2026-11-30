@@ -1,4 +1,5 @@
 #include "GameMenu.h"
+#include "AsciiArt.h"
 #include <iostream>
 #include <limits>
 #include <cstdlib>
@@ -46,11 +47,7 @@ int GameMenu::getValidatedChoice(int minOption, int maxOption) const
 
 void GameMenu::displayTitleBanner() const
 {
-	std::cout << R"(############################################################
-============================================================
-                     T A M E R   H A V E N
-============================================================
-############################################################)" << "\n";
+	std::cout << AsciiArt::getTitleBanner() << "\n";
 }
 
 void GameMenu::startNewGame()

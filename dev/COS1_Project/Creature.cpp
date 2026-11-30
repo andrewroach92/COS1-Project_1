@@ -1,0 +1,188 @@
+#include "Creature.h"
+#include "AsciiArt.h"
+#include <iostream>
+#include <algorithm>
+
+
+Creature::Creature(std::string name, std::string species, std::string element, int maxHp, int attack, int defense, int speed,
+	std::vector<Move> moves) : m_name(name), m_species(species), m_element(element), m_level(1), m_xp(0), m_xpToNextLevel(50),
+	m_hp(maxHp), m_maxHp(maxHp), m_attack(attack), m_defense(defense), m_speed(speed), m_hunger(20), m_moves(moves)
+{
+
+}
+
+// Getters
+std::string Creature::getName() const
+{
+	return m_name;
+}
+std::string Creature::getSpecies() const
+{
+	return m_species;
+}
+std::string Creature::getElement() const
+{
+	return m_element;
+}
+int Creature::getLevel() const
+{
+	return m_level;
+}
+int Creature::getHp() const
+{
+	return m_hp;
+}
+int Creature::getMaxHp() const
+{
+	return m_maxHp;
+}
+int Creature::getAttack() const
+{
+	return m_attack;
+}
+int Creature::getDefense() const
+{
+	return m_defense;
+}
+int Creature::getSpeed() const
+{
+	return m_speed;
+}
+int Creature::getHunger() const
+{
+	return m_hunger;
+}
+bool Creature::isFainted() const
+{
+	return m_hp <= 0;
+}
+const std::vector<Move>& Creature::getMoves() const
+{
+	return m_moves;
+}
+
+void Creature::setName(const std::string& newName)
+{
+	if (!newName.empty())
+	{
+		m_name = newName;
+	}
+}
+
+void Creature::feed(int foodValue)
+{
+	m_hunger = std::max(0, m_hunger - foodValue);
+	heal(foodValue / 2);
+	std::cout << m_name << " ate happily! hunger is now " << m_hunger << "/100.\n";
+}
+
+void Creature::heal(int healAmount)
+{
+	m_hp = std::min(m_maxHp, m_hp + healAmount);
+}
+
+void Creature::trainStat(int statChoice)
+{
+	if (m_hunger >= 85)
+	{
+		std::cout << "[!] " << m_name << " is too hungry to train! Feed it first.\n";
+		return;
+	}
+
+	m_hunger = std::min(100, m_hunger + 15);
+	switch (statChoice)
+	{
+	case 1:
+		m_attack += 2;
+		std::cout << m_name << "practiced strikes! Attack rose to " << m_attack << ".\n";
+		break;
+	case 2:
+		m_defense += 2;
+		std::cout << m_name << "practiced guarding! Defense rose to " << m_defense << ".\n";
+		break;
+	case 3:
+		m_speed += 2;
+		std::cout << m_name << " ran agility drills! Speed rose to " << m_speed << ".\n";
+		break;
+	}
+	gainXp(15);
+}
+
+void Creature::takeDamage(int damage)
+{
+	m_hp = std::max(0, m_hp - damage);
+}
+
+void Creature::gainXp(int amount)
+{
+	m_xp += amount;
+	while (m_xp >= m_xpToNextLevel)
+	{
+		m_xp -= m_xpToNextLevel;
+		levelUp();
+	}
+}
+
+void Creature::levelUp()
+{
+	++m_level;
+	m_xpToNextLevel += 25;
+	m_maxHp += 8;
+	m_hp = m_maxHp;
+	m_attack += 2;
+	m_defense += 2;
+	m_speed += 2;
+
+	std::cout << "\n*** LEVEL UP! " << m_name << " reached level " << m_level << "! ***\n";
+}
+
+void Creature::displayArt() const
+{
+	std::cout << AsciiArt::getCreatureArt(m_species) << "\n";
+}
+
+void Creature::displayStatusCard() const
+{
+	std::cout << "+--------------------------------------+\n";
+	std::cout << "  " << m_name << " (" << m_species << ") - Lv." << m_level << "\n";
+	std::cout << "  Element: " << m_element << "\n";
+	std::cout << "+--------------------------------------+\n";
+	displayArt();
+	std::cout << "+--------------------------------------+\n";
+	std::cout << "  HP:      " << m_hp << " / " << m_maxHp << "\n";
+	std::cout << "  Hunger;  " << m_hunger << " / 100\n";
+	std::cout << "  XP:      " << m_xp << " / " << m_xpToNextLevel << "\n";
+	std::cout << "  ATK: " << m_attack << " | DEF: " << m_defense << " | SPD: " << m_speed << "\n";
+	std::cout << "+--------------------------------------+\n";
+}
+
+Creature Creature::createStarter(int choice)
+{
+	if (choice == 1)
+	{
+		std::vector<Move> moves =
+		{
+			{ "Scratch", "Normal", 12, 100 },
+			{ "Ember Spark", "Fire", 18, 95 }
+		};
+		return Creature("Magmora", "Magmora", "Fire", 42, 14, 9, 12, moves);
+	}
+	else if (choice == 2)
+	{
+		std::vector<Move> moves =
+		{
+			{ "Tackle", "Normal", 12, 100 },
+			{ "Bubble Jet", "Water", 18, 95 }
+		};
+		return Creature("water", "water", "Water", 46, 11, 13, 10, moves);
+	}
+	else
+	{
+		std::vector<Move> moves =
+		{
+			{ "Vine Whip", "Grass", 16, 95 },
+			{ "Quick Nibble", "Normal", 12, 100 }
+		};
+		return Creature("grass", "grass", "Grass", 44, 12, 11, 13, moves);
+	}
+}
