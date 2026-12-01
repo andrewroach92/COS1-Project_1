@@ -1,0 +1,50 @@
+#include "AsciiArt.h"
+
+
+std::string AsciiArt::getTitleBanner()
+{
+	return R"(############################################################
+============================================================
+                     T A M E R   H A V E N
+============================================================
+############################################################)";
+}
+
+std::string AsciiArt::getVictoryBanner()
+{
+	return R"(+----------------------+
+|      VICTORY!        |
++----------------------+)";
+}
+
+std::string AsciiArt::getDefeatBanner()
+{
+	return R"(+----------------------+
+|       DEFEAT         |
++----------------------+)";
+}
+
+std::string AsciiArt::getCreatureArt(const std::string& species)
+{
+	if (species == "Magmora")
+	{
+        return R"(      (   )
+     (     )
+    (  .-.  )
+     '-( )-'
+       / \
+      /   \
+     /____ \
+       ||||)";
+	}
+    else if (species == "water")
+    {
+        return R"(???????)";
+    }
+    else if (species == "grass")
+    {
+        return R"(????????)";
+    }
+    // Fallback placeholder art for any new species you add later
+    return R"(???????)";
+}
