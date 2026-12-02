@@ -27,7 +27,7 @@ int GameMenu::getValidatedChoice(int minOption, int maxOption) const
 	int choice = 0;
 	while (true)
 	{
-		std::cout << "enter choice (" << minOption << "-" << maxOption << "): ";
+		std::cout << "Enter choice (" << minOption << "-" << maxOption << "): ";
 		if (std::cin >> choice)
 		{
 			if (choice >= minOption && choice <= maxOption)
@@ -92,10 +92,10 @@ void GameMenu::startNewGame()
 	std::cout << "1. Magmora [Fire] - High Attack, Agile Striker\n";
 	std::cout << AsciiArt::getCreatureArt("Magmora") << "\n";
 
-	std::cout << "1. water [Water] - High HP, Sturdy Defender\n";
+	std::cout << "2. water [Water] - High HP, Sturdy Defender\n";
 	std::cout << AsciiArt::getCreatureArt("water") << "\n";
 
-	std::cout << "1. grass [Grass] - Balanced stats, Fast Runner\n";
+	std::cout << "3. grass [Grass] - Balanced stats, Fast Runner\n";
 	std::cout << AsciiArt::getCreatureArt("grass") << "\n";
 
 	int starterChoice = getValidatedChoice(1, 3);
