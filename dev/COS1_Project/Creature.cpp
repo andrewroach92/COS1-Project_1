@@ -174,7 +174,7 @@ Creature Creature::createStarter(int choice)
 			{ "Tackle", "Normal", 12, 100 },
 			{ "Bubble Jet", "Water", 18, 95 }
 		};
-		return Creature("water", "water", "Water", 46, 11, 13, 10, moves);
+		return Creature("Ripplefin", "Ripplefin", "Water", 46, 11, 13, 10, moves);
 	}
 	else
 	{

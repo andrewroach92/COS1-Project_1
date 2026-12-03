@@ -142,6 +142,7 @@
     <ClCompile Include="AsciiArt.cpp" />
     <ClCompile Include="Creature.cpp" />
     <ClCompile Include="GameMenu.cpp" />
+    <ClCompile Include="InputHelper.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Player.cpp" />
   </ItemGroup>
@@ -149,6 +150,7 @@
     <ClInclude Include="AsciiArt.h" />
     <ClInclude Include="Creature.h" />
     <ClInclude Include="GameMenu.h" />
+    <ClInclude Include="InputHelper.h" />
     <ClInclude Include="Player.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

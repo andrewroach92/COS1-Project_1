@@ -37,9 +37,17 @@ std::string AsciiArt::getCreatureArt(const std::string& species)
      /____ \
        ||||)";
 	}
-    else if (species == "water")
+    else if (species == "Ripplefin")
     {
-        return R"(???????)";
+        return R"(      .---.
+    .' o o '.
+  =(   \_/   )=
+    '.     .'
+      '---'\
+           ))
+          ((
+           '
+)";
     }
     else if (species == "grass")
     {
