@@ -2,6 +2,19 @@
 #include <string>
 
 
+enum class ConsoleColor
+{
+	Default = 7,
+	DarkGray = 8,
+	Blue = 9,
+	Green = 10,
+	Cyan = 11,
+	Red = 12,
+	Magenta = 13,
+	Yellow = 14,
+	White = 15
+};
+
 class InputHelper
 {
 public:
@@ -17,4 +30,7 @@ public:
 
 	// Reads a single keypress immediately
 	static char getSingleKey();
+
+	static void setColor(ConsoleColor color);
+	static void resetColor();
 };

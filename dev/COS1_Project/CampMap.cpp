@@ -54,13 +54,38 @@ void CampMap::render() const
 		{
 			if (r == m_playerRow && c == m_playerCol)
 			{
+				InputHelper::setColor(ConsoleColor::Yellow);
 				std::cout << '@';
 			}
 			else
 			{
-				std::cout << m_grid[r][c];
+				char tile = m_grid[r][c];
+				switch (tile)
+				{
+				case '#':
+					InputHelper::setColor(ConsoleColor::DarkGray);
+					break;
+				case 'W':
+					InputHelper::setColor(ConsoleColor::Green);
+					break;
+				case 'F':
+					InputHelper::setColor(ConsoleColor::Magenta);
+					break;
+				case 'T':
+					InputHelper::setColor(ConsoleColor::Red);
+					break;
+				case 'R':
+				case '~':
+					InputHelper::setColor(ConsoleColor::Cyan);
+					break;
+				default:
+					InputHelper::resetColor();
+					break;
+				}
+				std::cout << tile;
 			}
 		}
+		InputHelper::resetColor();
 		std::cout << "\n";
 	}
 	std::cout << "\n------------------------------------------------------\n";

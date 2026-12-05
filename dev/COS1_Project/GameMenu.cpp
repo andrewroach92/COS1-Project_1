@@ -31,13 +31,19 @@ void GameMenu::startNewGame()
 	
 	// Preview the starter options
 	std::cout << "1. Magmora [Fire] - High Attack, Agile Striker\n";
+	InputHelper::setColor(ConsoleColor::Red);
 	std::cout << AsciiArt::getCreatureArt("Magmora") << "\n";
+	InputHelper::resetColor();
 
 	std::cout << "2. Ripplefin [Water] - High HP, Sturdy Defender\n";
+	InputHelper::setColor(ConsoleColor::Cyan);
 	std::cout << AsciiArt::getCreatureArt("Ripplefin") << "\n";
+	InputHelper::resetColor();
 
 	std::cout << "3. Mosskit [Grass] - Balanced stats, Fast Runner\n";
+	InputHelper::setColor(ConsoleColor::Green);
 	std::cout << AsciiArt::getCreatureArt("Mosskit") << "\n";
+	InputHelper::resetColor();
 
 	int starterChoice = InputHelper::getInt("Enter choice", 1, 3);
 	Creature starter = Creature::createStarter(starterChoice);

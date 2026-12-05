@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include <cstdlib>
 #include <conio.h>
+#include <Windows.h>
 
 
 int InputHelper::getInt(const std::string& prompt, int minOption, int maxOption)
@@ -80,4 +81,15 @@ char InputHelper::getSingleKey()
 		return '\0';
 	}
 	return static_cast<char>(ch);
+}
+
+void InputHelper::setColor(ConsoleColor color)
+{
+	HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+	SetConsoleTextAttribute(hConsole, static_cast<WORD>(color));
+}
+
+void InputHelper::resetColor()
+{
+	setColor(ConsoleColor::Default);
 }
