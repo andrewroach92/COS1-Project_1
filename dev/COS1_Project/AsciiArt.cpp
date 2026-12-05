@@ -49,9 +49,16 @@ std::string AsciiArt::getCreatureArt(const std::string& species)
            '
 )";
     }
-    else if (species == "grass")
+    else if (species == "Mosskit")
     {
-        return R"(????????)";
+        return R"(      /\     /\
+     /  \___/  \
+
+    |   o   o   |
+     \   \_/   /
+      '._____.'\
+       //   \\  ))
+      (_)   (_) \/)";
     }
     // Fallback placeholder art for any new species you add later
     return R"(???????)";

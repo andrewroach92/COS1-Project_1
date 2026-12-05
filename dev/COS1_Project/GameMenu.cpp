@@ -36,8 +36,8 @@ void GameMenu::startNewGame()
 	std::cout << "2. Ripplefin [Water] - High HP, Sturdy Defender\n";
 	std::cout << AsciiArt::getCreatureArt("Ripplefin") << "\n";
 
-	std::cout << "3. grass [Grass] - Balanced stats, Fast Runner\n";
-	std::cout << AsciiArt::getCreatureArt("grass") << "\n";
+	std::cout << "3. Mosskit [Grass] - Balanced stats, Fast Runner\n";
+	std::cout << AsciiArt::getCreatureArt("Mosskit") << "\n";
 
 	int starterChoice = InputHelper::getInt("Enter choice", 1, 3);
 	Creature starter = Creature::createStarter(starterChoice);

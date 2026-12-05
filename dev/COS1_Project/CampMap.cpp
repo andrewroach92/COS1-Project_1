@@ -190,7 +190,7 @@ void CampMap::interactTrainingDummy()
 	std::cout << "Train " << active->getName() << " (+2 Stat, +15 xp, +15 Hunger):\n";
 	std::cout << "1. Attack Drills\n";
 	std::cout << "2. Defense Sparring\n";
-	std::cout << "3. Spped Track\n";
+	std::cout << "3. Speed Track\n";
 	std::cout << "4. Leave\n";
 
 	int choice = InputHelper::getInt("choose drill", 1, 4);

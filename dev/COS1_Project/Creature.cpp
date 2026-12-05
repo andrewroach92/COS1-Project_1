@@ -183,6 +183,6 @@ Creature Creature::createStarter(int choice)
 			{ "Vine Whip", "Grass", 16, 95 },
 			{ "Quick Nibble", "Normal", 12, 100 }
 		};
-		return Creature("grass", "grass", "Grass", 44, 12, 11, 13, moves);
+		return Creature("Mosskit", "Mosskit", "Grass", 44, 12, 11, 13, moves);
 	}
 }
