@@ -1,6 +1,7 @@
 #include "GameMenu.h"
 #include "AsciiArt.h"
 #include "InputHelper.h"
+#include "CampMap.h"
 #include <iostream>
 
 
@@ -62,7 +63,10 @@ void GameMenu::startNewGame()
 	{
 		m_player->getActiveCreature()->displayStatusCard();
 	}
-	InputHelper::pauseScreen("\nPress Enter to return to the Main Menu...");
+	InputHelper::pauseScreen("\nPress Enter to enter Tamer Haven Camp...");
+
+	CampMap camp(*m_player);
+	camp.run();
 }
 
 void GameMenu::loadSavedGame()

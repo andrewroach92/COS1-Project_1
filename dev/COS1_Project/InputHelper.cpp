@@ -2,6 +2,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <cstdlib>
+#include <conio.h>
 
 
 int InputHelper::getInt(const std::string& prompt, int minOption, int maxOption)
@@ -67,4 +68,16 @@ void InputHelper::pauseScreen(const std::string& message)
 	std::cout << message;
 	std::string dummy;
 	std::getline(std::cin, dummy);
+}
+
+char InputHelper::getSingleKey()
+{
+	int ch = _getch();
+
+	if (ch == 0 || ch == 224)
+	{
+		(void)_getch();
+		return '\0';
+	}
+	return static_cast<char>(ch);
 }

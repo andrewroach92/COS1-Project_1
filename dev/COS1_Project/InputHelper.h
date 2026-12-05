@@ -14,4 +14,7 @@ public:
 	// Console screen utilities
 	static void clearScreen();
 	static void pauseScreen(const std::string& message = "\nPress Enter to continue...");
+
+	// Reads a single keypress immediately
+	static char getSingleKey();
 };

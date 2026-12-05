@@ -140,6 +140,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AsciiArt.cpp" />
+    <ClCompile Include="CampMap.cpp" />
     <ClCompile Include="Creature.cpp" />
     <ClCompile Include="GameMenu.cpp" />
     <ClCompile Include="InputHelper.cpp" />
@@ -148,6 +149,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AsciiArt.h" />
+    <ClInclude Include="CampMap.h" />
     <ClInclude Include="Creature.h" />
     <ClInclude Include="GameMenu.h" />
     <ClInclude Include="InputHelper.h" />
