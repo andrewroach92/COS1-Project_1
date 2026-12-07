@@ -10,17 +10,11 @@ private:
 	bool m_isRunning;
 	std::unique_ptr<Player> m_player;
 
-	// Helper methods for display and validation
-	void clearScreen() const;
-	void pauseScreen() const;
-	void displayTitleBanner() const;
-	int getValidatedChoice(int minOption, int maxOption) const;
-	std::string getValidatedName(const std::string& prompt) const;
-
 	// Menu actions
+	void displayTitleBanner() const;
 	void startNewGame();
 	void loadSavedGame();
-	void showHowToPlay();
+	void showHowToPlay() const;
 
 public:
 

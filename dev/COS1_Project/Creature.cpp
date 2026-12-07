@@ -1,5 +1,6 @@
 #include "Creature.h"
 #include "AsciiArt.h"
+#include "InputHelper.h"
 #include <iostream>
 #include <algorithm>
 
@@ -147,9 +148,27 @@ void Creature::displayStatusCard() const
 	std::cout << "  " << m_name << " (" << m_species << ") - Lv." << m_level << "\n";
 	std::cout << "  Element: " << m_element << "\n";
 	std::cout << "+--------------------------------------+\n";
+
+	if (m_element == "Fire") InputHelper::setColor(ConsoleColor::Red);
+	else if (m_element == "Water") InputHelper::setColor(ConsoleColor::Cyan);
+	else if (m_element == "Grass") InputHelper::setColor(ConsoleColor::Green);
+
 	displayArt();
+	InputHelper::resetColor();
+
+	int hpSegment = (m_maxHp > 0) ? (m_hp * 10) / m_maxHp : 0;
+	std::string hpBar(hpSegment, '#');
+	hpBar += std::string(10 - hpSegment, '-');
+
 	std::cout << "+--------------------------------------+\n";
-	std::cout << "  HP:      " << m_hp << " / " << m_maxHp << "\n";
+	std::cout << "  HP:      [";
+	if (hpSegment <= 3) InputHelper::setColor(ConsoleColor::Red);
+	else if (hpSegment <= 6) InputHelper::setColor(ConsoleColor::Yellow);
+	else InputHelper::setColor(ConsoleColor::Green);
+	std::cout << hpBar;
+	InputHelper::resetColor();
+	std::cout << "] " << m_hp << "/" << m_maxHp << "\n";
+
 	std::cout << "  Hunger;  " << m_hunger << " / 100\n";
 	std::cout << "  XP:      " << m_xp << " / " << m_xpToNextLevel << "\n";
 	std::cout << "  ATK: " << m_attack << " | DEF: " << m_defense << " | SPD: " << m_speed << "\n";
@@ -174,7 +193,7 @@ Creature Creature::createStarter(int choice)
 			{ "Tackle", "Normal", 12, 100 },
 			{ "Bubble Jet", "Water", 18, 95 }
 		};
-		return Creature("water", "water", "Water", 46, 11, 13, 10, moves);
+		return Creature("Ripplefin", "Ripplefin", "Water", 46, 11, 13, 10, moves);
 	}
 	else
 	{
@@ -183,6 +202,6 @@ Creature Creature::createStarter(int choice)
 			{ "Vine Whip", "Grass", 16, 95 },
 			{ "Quick Nibble", "Normal", 12, 100 }
 		};
-		return Creature("grass", "grass", "Grass", 44, 12, 11, 13, moves);
+		return Creature("Mosskit", "Mosskit", "Grass", 44, 12, 11, 13, moves);
 	}
 }
