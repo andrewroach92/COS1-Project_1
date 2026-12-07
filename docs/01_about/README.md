@@ -1,50 +1,44 @@
-# About This Repository
+README
 
-This repository will be used to keep track of research and development conducted during class. This **"About"** folder readme is provided as a quick reference.
+# Project & Portfolio 1
+Hello, my name is [Andrew Roach]. I am a student from [Full Sail University]. The purpose of this repository is to practice development using version control. This work will help me begin to build a portfolio of skills and accomplishment that can be shared in the future.
 
-> **Important!** Attend the first Live Lecture or watch an archive **BEFORE** you begin to work in your repository. This way you will understand the process and what is required.
 
-## Markdown
+📢   Weekly Stand Up
+Each week I will summarize my milestone activity and progress by writing a stand-up. A stand-up is meant to be a succinct update on how things are going. Use these prompts as a guide on what to write about:
 
-Throughout this course, you will be expected to practice using "Markdown" syntax.
+⚙️ Overview - What I worked on this past week
 
-- **Review:** [markdown syntax](https://guides.github.com/features/mastering-markdown/)
 
-- **Updating Main README:** You are required to update the main README file with your own words.
+🌵 Challenges - What problems did I have & how I'm addressing them
 
-The main README is located at the top level of this repository, also known as the "root" directory. To help you learn and master markdown syntax, you will update required README documentation in this course with your own text.
 
-You will also be using the main README to explain your work throughout the month.
+🏆 Accomplishments - What is something I "leveled up" on this week
 
-### ✨ Make the Best Impression ✨
 
-Imagine an employer asking to see this work one day. The first thing that employer will see when they visit your repository is the main README. That is why it is so important to update and refine the text over time. It reflects the amount of time and effort you spent coding, refining, and documenting this repository of work.
+🔮 Next Steps - What I plan to prioritize and do next
 
-> You can begin to edit the main README after setting up your version control enviroment. It already contains starter text. Your job is to update that text and customize it to reflect your own voice and personality. Be creative with your readme work. Remember, it is a reflection of your ability and professionalism.
 
-## Version Control and Code
+Week 1
+For the first week, for my Project Program, I started with building the Main Menu so that I can start building on my main loop. Afterwards I worked on the main loop so that it played the Main Menu. Afterwards I started building on my creature class, followed by me working on my player class as well. I then headed back to my main loop and added to the program so that now the player can enter their name and pick a starter creature.
 
-To succeed in this class you will need to understand Version Control.
+The challenges I faced within the first week wasn't really with the coding but trying to find artwork I can add that actually would fit with the game. I also had a very hard time with time management do to the fact that I am an active father of 3, I work a full time job (located an hour away), and also a college student with doubled up classes.
 
-### How to Get Started
+The accomplishment I truly felt is this my very first project to start by myself. I feel more confident in now being able to start a project and watch it grow and develop something that was once just an idea.
 
-Before you begin using version control, be sure to attend or watch the first Live Lecture. Also take the time to review this documentation and open research for the week.
+The next steps i will be taking in my program will be adding the map class, work more in the creature and player class adding a care system and connecting them all together, and finding more art and adding color to the game to make it more appealing.
 
-1. **Research Version Control** - Review all open Research assignments on FSO.
-2. **Set up your Version Control Enviroment** - Review the [Getting Started](../02_getting_started/README.md) lesson in your project repository docs folder.
+Week 2
+This week I worked on creating the map which included the feeding station, training dummy, rest cabin, and wild grass. I added the missing starters and color coordinated the console. Finished the final creature art for the starter creatures with ASCII Art. 
 
-Be sure to thoroughly review the recommended material above. Continue to reference it throughout the month. This will help you succeed in this class.
+The only issues that I endured this week was catching all of my typos and correcting those errors. I just make sure to proofread all areas before attempting to run the code. If I still miss a few I find them after a couple of missed runs. 
 
-## Repo Contents
+Being able to connect different classes and integrating them to work together smoothly to keep my main code clean. I am learning more and more how to debug without the assistance from the debugger. 
 
-This repository contains the following content...
+I plan to implement a battling system and evolution station this week. Allowing for XP growth and gold collection. 
 
-- **dev:** The dev folder will contain code worked on this month.
-- **docs:** The docs folder contains this readme, research, and additional helpful information for your ongoing reference.
-- **".gitignore" file:** This file is used in version control. It instructs Git to ignore files that are unnecessary to share online.
+Week 3
+Stay tuned, this stand up is coming soon...
 
-### Strongly Recommended...
-
-Learn more about the use of `".gitignore"` files to understand their importance.
-
-To get started, check out [this article](https://help.github.com/articles/ignoring-files/).
+Week 4
+My final stand up...
