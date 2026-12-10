@@ -111,6 +111,16 @@ void Player::addFood(int count)
 	}
 }
 
+bool Player::spendFood(int count)
+{
+	if (count <= 0 || m_foodCount < count)
+	{
+		return false;
+	}
+	m_foodCount -= count;
+	return true;
+}
+
 void Player::addPotions(int count)
 {
 	if (count > 0)

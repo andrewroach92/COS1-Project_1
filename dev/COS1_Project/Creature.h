@@ -65,4 +65,10 @@ public:
 
 	// Helper to generate the 3 starter creatures
 	static Creature createStarter(int choice);
+
+	// Scales stats up when spawning higher level wild creatures
+	void setWildLevel(int targetLevel);
+
+	// Helper to spawn a random wild creature scaled near active level
+	static Creature createWildCreature(int targetLevel);
 };

@@ -36,6 +36,7 @@ public:
 	void addGold(int amount);
 	bool spendGold(int amount);
 	void addFood(int count);
+	bool spendFood(int count = 1);
 	void addPotions(int count);
 	bool useFoodOnActive();
 	bool usePotionOnActive();

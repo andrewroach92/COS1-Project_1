@@ -3,6 +3,7 @@
 #include "InputHelper.h"
 #include <iostream>
 #include <algorithm>
+#include <cstdlib>
 
 
 Creature::Creature(std::string name, std::string species, std::string element, int maxHp, int attack, int defense, int speed,
@@ -203,5 +204,67 @@ Creature Creature::createStarter(int choice)
 			{ "Quick Nibble", "Normal", 12, 100 }
 		};
 		return Creature("Mosskit", "Mosskit", "Grass", 44, 12, 11, 13, moves);
+	}
+}
+
+void Creature::setWildLevel(int targetLevel)
+{
+	while (m_level < targetLevel)
+	{
+		m_level++;
+		m_xpToNextLevel += 25;
+		m_maxHp += 6;
+		m_hp = m_maxHp;
+		m_attack += 2;
+		m_defense += 2;
+		m_speed += 1;
+	}
+}
+
+Creature Creature::createWildCreature(int targetLevel)
+{
+	int roll = std::rand() % 6;
+	int spawnLevel = std::max(1, targetLevel + (std::rand() % 2) - 1);
+
+	if (roll == 0) 
+	{
+		std::vector<Move> moves =
+		{
+			{ "Quick Bite", "Normal", 12, 100 },
+			{ "Flame Dash", "Fire", 17, 95 }
+		};
+		Creature wild("Wild Sparkfox", "Sparkfox", "Fire", 38, 13, 8, 14, moves);
+		wild.setWildLevel(spawnLevel);
+		return wild;
+	}
+	else if (roll == 1) 
+	{
+		std::vector<Move> moves =
+		{
+			{ "Claw Pinch", "Normal", 13, 100 },
+			{ "Aqua Snap", "Water", 17, 95 }
+		};
+		Creature wild("Wild Tidecrab", "Tidecrab", "Water", 44, 11, 14, 8, moves);
+		wild.setWildLevel(spawnLevel);
+		return wild;
+	}
+	else if (roll == 2)
+	{
+		std::vector<Move> moves =
+		{
+			{ "Body Slam", "Normal", 13, 100 },
+			{ "Spore Shot", "Grass", 16, 95 }
+		};
+		Creature wild("Wild Mossback", "Mossback", "Grass", 46, 10, 13, 7, moves);
+		wild.setWildLevel(spawnLevel);
+		return wild;
+	}
+	else
+	{
+		int starterIndex = roll - 2; // Maps 3 -> 1, 4 -> 2, 5 -> 3
+		Creature wild = Creature::createStarter(starterIndex);
+		wild.setName("Wild " + wild.getSpecies());
+		wild.setWildLevel(spawnLevel);
+		return wild;
 	}
 }

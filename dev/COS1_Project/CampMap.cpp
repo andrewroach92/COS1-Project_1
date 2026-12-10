@@ -1,5 +1,6 @@
 #include "CampMap.h"
 #include "InputHelper.h"
+#include "BattleSystem.h"
 #include <iostream>
 #include <cctype>
 #include <cstdlib>
@@ -264,10 +265,19 @@ void CampMap::interactRestCabin()
 
 void CampMap::interactWildGrass()
 {
+	Creature* active = m_player.getActiveCreature();
+	if (active == nullptr || active->isFainted())
+	{
+		m_statusMessage = "Your partner is fainted! Visit the Rest Cabin [R] before entering tall grass.";
+		return;
+	}
 	// 40% chance to trigger a wild encounter per step
 	if (std::rand() % 100 < 40)
 	{
-		m_statusMessage = "Rustling in the grass! (Week 3: BattleSystem triggers here!)";
+		Creature wildEnemy = Creature::createWildCreature(active->getLevel());
+		BattleSystem battle(m_player, wildEnemy);
+		battle.startBattle();
+		m_statusMessage = "Returned from a wild battle!";
 	}
 	else
 	{
