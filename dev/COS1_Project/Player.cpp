@@ -84,6 +84,14 @@ bool Player::switchActiveCreature(int index)
 	return true;
 }
 
+void Player::healAllParty()
+{
+	for (Creature& member : m_party)
+	{
+		member.heal(member.getMaxHp());
+	}
+}
+
 // Item and currency actions
 void Player::addGold(int amount)
 {

@@ -31,6 +31,7 @@ public:
 	// Party management
 	void addCreature(const Creature& newCreature);
 	bool switchActiveCreature(int index);
+	void healAllParty();
 
 	// Item and currency actions
 	void addGold(int amount);
