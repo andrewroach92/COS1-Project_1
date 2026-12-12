@@ -31,11 +31,13 @@ public:
 	// Party management
 	void addCreature(const Creature& newCreature);
 	bool switchActiveCreature(int index);
+	void healAllParty();
 
 	// Item and currency actions
 	void addGold(int amount);
 	bool spendGold(int amount);
 	void addFood(int count);
+	bool spendFood(int count = 1);
 	void addPotions(int count);
 	bool useFoodOnActive();
 	bool usePotionOnActive();

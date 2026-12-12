@@ -1,5 +1,6 @@
 #include "CampMap.h"
 #include "InputHelper.h"
+#include "BattleSystem.h"
 #include <iostream>
 #include <cctype>
 #include <cstdlib>
@@ -238,22 +239,40 @@ void CampMap::interactRestCabin()
 	if (active == nullptr) return;
 
 	std::cout << "\n=== REST CABIN ===\n";
-	std::cout << "1. Rest & Restore Full HP\n";
-	std::cout << "2. Use Healing Potion (You have: " << m_player.getPotionCount() << ")\n";
-	std::cout << "3. Leave Cabin\n";
+	std::cout << "1. Rest & Restore Full Party HP\n";
+	std::cout << "2. Use Healing Potion on Active Partner (You have: " << m_player.getPotionCount() << ")\n";
+	std::cout << "3. Switch Active Partner\n";
+	std::cout << "4. Leave Cabin\n";
 
-	int choice = InputHelper::getInt("Choose action", 1, 3);
+	int choice = InputHelper::getInt("Choose action", 1, 4);
 	if(choice == 1)
 	{
-		active->heal(active->getMaxHp());
-		std::cout << active->getName() << " took a nap and recovered all HP!\n";
-		m_statusMessage = "Rested at the cabin.";
+		m_player.healAllParty();
+		std::cout << "Everyone in your party rested and recovered all HP!\n";
+		m_statusMessage = "Rested the entire party at the cabin.";
 		InputHelper::pauseScreen();
 	}
 	else if (choice == 2)
 	{
 		m_player.usePotionOnActive();
 		m_statusMessage = "Used a potion at the cabin.";
+		InputHelper::pauseScreen();
+	}
+	else if (choice == 3)
+	{
+		std::cout << "\n";
+		m_player.displayParty();
+		int partySize = static_cast<int>(m_player.getParty().size());
+		if (partySize <= 1)
+		{
+			std::cout << "[!] You only have 1 creature in your party right now!\n";
+		}
+		else
+		{
+			int slot = InputHelper::getInt("Select creature slot to lead", 1, partySize);
+			m_player.switchActiveCreature(slot - 1);
+			m_statusMessage = "Switched active partner!";
+		}
 		InputHelper::pauseScreen();
 	}
 	else
@@ -264,10 +283,19 @@ void CampMap::interactRestCabin()
 
 void CampMap::interactWildGrass()
 {
+	Creature* active = m_player.getActiveCreature();
+	if (active == nullptr || active->isFainted())
+	{
+		m_statusMessage = "Your partner is fainted! Visit the Rest Cabin [R] before entering tall grass.";
+		return;
+	}
 	// 40% chance to trigger a wild encounter per step
 	if (std::rand() % 100 < 40)
 	{
-		m_statusMessage = "Rustling in the grass! (Week 3: BattleSystem triggers here!)";
+		Creature wildEnemy = Creature::createWildCreature(active->getLevel());
+		BattleSystem battle(m_player, wildEnemy);
+		battle.startBattle();
+		m_statusMessage = "Returned from a wild battle!";
 	}
 	else
 	{

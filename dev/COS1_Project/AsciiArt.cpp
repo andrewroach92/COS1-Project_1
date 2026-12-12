@@ -47,7 +47,7 @@ std::string AsciiArt::getCreatureArt(const std::string& species)
            ))
           ((
            '
-)";
+            )";
     }
     else if (species == "Mosskit")
     {
@@ -60,6 +60,36 @@ std::string AsciiArt::getCreatureArt(const std::string& species)
        //   \\  ))
       (_)   (_) \/)";
     }
-    // Fallback placeholder art for any new species you add later
-    return R"(???????)";
+    else if (species == "Sparkfox") 
+    {
+        return R"(
+             /\_/\   ((
+            ( >.< )  ))
+             > ^ <  //
+            / | | \//
+           (_/   \_)
+        )";
+    }
+    else if (species == "Tidecrab") 
+    {
+        return R"(
+            (\/)  _  (\/)
+             \ \_/ \_/ /
+              ( o   o )
+             /|=======|\
+            (_/       \_)
+        )";
+    }
+    else if (species == "Mossback")
+    {
+        return R"(
+              .-------.
+             / #  #  # \
+            ( o       o )
+             \_________/
+              U  U U  U
+        )";
+        // Fallback placeholder art for any new species you add later
+        return R"(???????)";
+    }
 }
