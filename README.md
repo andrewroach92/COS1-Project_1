@@ -32,7 +32,10 @@ Week 2
 My next stand up will go here...
 
 Week 3
-Stay tuned, this stand up is coming soon...
+Overview – I finished creating the battle system this week. It wasn't a lot of small tasks, but a huge chunk of code to make the game actually function. I created a creature catch system as well as implemented the inventory setup.
+  Improvements – Created the battle system, inventory system, and created a system to switch creatures from your main to secondary for battling. I didn't really tweak any changes just yet. Challenges – Just the main challenges: reconfirming the code is written correctly and in the right format. Double-checking my work and correcting any errors I would have made.
+  Feedback – Christopher Nava made an excellent suggestion of creating a factory code system to generate random creatures for the stats and development to prevent me from having to single-handedly create each one on my own. I may look into that within the next week. 
+  Next Steps – For the final week, I aim to create an evolution station and implement evolution art for each established creature. A save/load option at the beginning of the game to allow individuals to come back to a previous game. I would like to create even more creatures, which is where Christopher's suggestion may come in handy for me. And lastly, I aim to do the final rubric and debug audit to ensure accurate and precise coding.
 
 Week 4
 My final stand up...
