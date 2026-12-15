@@ -30,6 +30,14 @@ int Creature::getLevel() const
 {
 	return m_level;
 }
+int Creature::getXp() const
+{
+	return m_xp;
+}
+int Creature::getXpToNextLevel() const
+{
+	return m_xpToNextLevel;
+}
 int Creature::getHp() const
 {
 	return m_hp;
@@ -266,5 +274,46 @@ Creature Creature::createWildCreature(int targetLevel)
 		wild.setName("Wild " + wild.getSpecies());
 		wild.setWildLevel(spawnLevel);
 		return wild;
+	}
+}
+
+void Creature::restoreProgress(int level, int xp, int xpToNext, int hp, int maxHp, int attack, int defense, int speed, int hunger)
+{
+	m_level = level;
+	m_xp = xp;
+	m_xpToNextLevel = xpToNext;
+	m_maxHp = maxHp;
+	m_hp = std::max(0, std::min(maxHp, hp));
+	m_attack = attack;
+	m_defense = defense;
+	m_speed = speed;
+	m_hunger = std::max(0, std::min(100, hunger));
+}
+
+std::vector<Move> Creature::getDefaultMovesForSpecies(const std::string& species)
+{
+	if (species == "Magmora")
+	{
+		return { { "Scratch", "Normal", 12, 100 }, { "Ember Spark", "Fire", 18, 95 } };
+	}
+	else if (species == "Ripplefin")
+	{
+		return { { "Tackle", "Normal", 12, 100 }, { "Bubble Jet", "Water", 18, 95 } };
+	}
+	else if (species == "Mosskit")
+	{
+		return { { "Vine Whip", "Grass", 16, 95 }, { "Quick Nibble", "Normal", 12, 100 } };
+	}
+	else if (species == "Sparkfox")
+	{
+		return { { "Quick Bite", "Normal", 12, 100 }, { "Flame Dash", "Fire", 17, 95 } };
+	}
+	else if (species == "Tidecrab")
+	{
+		return { { "Claw Pinch", "Normal", 13, 100 }, { "Aqua Snap", "Water", 17, 95 } };
+	}
+	else if (species == "Mossback")
+	{
+		return { { "Body Slam", "Normal", 13, 100 }, { "Spore Shot", "Grass", 16, 95 } };
 	}
 }

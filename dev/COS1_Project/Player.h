@@ -19,12 +19,14 @@ private:
 
 public:
 	Player(const std::string& name);
+	void setInventory(int gold, int foodCount, int potionCount);
 
 	// Getters
 	std::string getName() const;
 	int getGold() const;
 	int getFoodCount() const;
 	int getPotionCount() const;
+	int getActiveIndex() const;
 	Creature* getActiveCreature();
 	const std::vector<Creature>& getParty() const;
 

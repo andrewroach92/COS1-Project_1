@@ -42,6 +42,8 @@ public:
 	std::string getSpecies() const;
 	std::string getElement() const;
 	int getLevel() const;
+	int getXp() const;
+	int getXpToNextLevel() const;
 	int getHp() const;
 	int getMaxHp() const;
 	int getAttack() const;
@@ -71,4 +73,10 @@ public:
 
 	// Helper to spawn a random wild creature scaled near active level
 	static Creature createWildCreature(int targetLevel);
+
+	// Restores exact saved progress when loading from a file
+	void restoreProgress(int level, int xp, int xpToNext, int hp,  int maxHp, int attack, int defense, int speed, int hunger);
+
+	// Rebuilds a creature's default move list by species name when loading
+	static std::vector<Move> getDefaultMovesForSpecies(const std::string& species);
 };

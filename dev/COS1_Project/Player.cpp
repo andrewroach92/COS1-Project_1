@@ -1,10 +1,17 @@
 #include "Player.h"
 #include <iostream>
+#include<algorithm>
 
 
 Player::Player(const std::string& name) : m_name(name), m_gold(50), m_foodCount(3), m_potionCount(2), m_activeCreature(nullptr)
 {
 
+}
+void Player::setInventory(int gold, int foodCount, int potionCount)
+{
+	m_gold = std::max(0, gold);
+	m_foodCount = std::max(0, foodCount);
+	m_potionCount = std::max(0, potionCount);
 }
 
 void Player::updateActivePointer(int index)
@@ -35,6 +42,21 @@ int Player::getFoodCount() const
 int Player::getPotionCount() const
 {
 	return m_potionCount;
+}
+int Player::getActiveIndex() const
+{
+	if (m_activeCreature == nullptr)
+	{
+		return 0;
+	}
+	for (size_t i = 0; i < m_party.size(); ++i)
+	{
+		if (&m_party[i] == m_activeCreature)
+		{
+			return static_cast<int>(i);
+		}
+	}
+	return 0;
 }
 Creature* Player::getActiveCreature()
 {

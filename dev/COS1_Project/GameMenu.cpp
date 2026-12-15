@@ -2,6 +2,7 @@
 #include "AsciiArt.h"
 #include "InputHelper.h"
 #include "CampMap.h"
+#include"SaveManager.h"
 #include <iostream>
 
 
@@ -78,10 +79,23 @@ void GameMenu::startNewGame()
 void GameMenu::loadSavedGame()
 {
 	InputHelper::clearScreen();
-	std::cout << "=== LOADING YOUR WORLD ===\n\n";
-	std::cout << "[System] Looking for saved worlds\n";
-	std::cout << "[System] Week 4 Milestone\n";
-	InputHelper::pauseScreen();
+	std::cout << "=== LOAD SAVED GAME ===\n\n";
+
+	std::unique_ptr<Player> loaded = SaveManager::loadGame();
+	if (loaded != nullptr)
+	{
+		m_player = std::move(loaded);
+		std::cout << "Welcome back, Tamer " << m_player->getName() << "!\n";
+		m_player->displayParty();
+		InputHelper::pauseScreen("\nPress Enter to enter Tamer Haven Camp...");
+
+		CampMap camp(*m_player);
+		camp.run();
+	}
+	else
+	{
+		InputHelper::pauseScreen();
+	}
 }
 
 void GameMenu::showHowToPlay() const

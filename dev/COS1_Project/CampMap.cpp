@@ -1,6 +1,7 @@
 #include "CampMap.h"
 #include "InputHelper.h"
 #include "BattleSystem.h"
+#include "SaveManager.h"
 #include <iostream>
 #include <cctype>
 #include <cstdlib>
@@ -91,7 +92,7 @@ void CampMap::render() const
 	}
 	std::cout << "\n------------------------------------------------------\n";
 	std::cout << "\n LEGEND: [@] You  [F] Feed  [T] Train  [R] Rest  [W] Wild\n";
-	std::cout << "\n KEYS:   [W/A/S/D] Move  [C] Status Card  [Q] Main Menu\n";
+	std::cout << "\n KEYS:   [W/A/S/D] Move  [C] Status Card [V] Save [Q] Main Menu\n";
 	std::cout << "\n------------------------------------------------------\n";
 	std::cout << " > " << m_statusMessage << "\n";
 }
@@ -103,6 +104,19 @@ void CampMap::handleMovement(char key)
 	if (upperKey == 'Q')
 	{
 		m_inCamp = false;
+		return;
+	}
+
+	if (upperKey == 'V')
+	{
+		if (SaveManager::saveGame(m_player))
+		{
+			m_statusMessage = "Game saved successfully to savegame.txt!";
+		}
+		else
+		{
+			m_statusMessage = "Failed to save game!";
+		}
 		return;
 	}
 
