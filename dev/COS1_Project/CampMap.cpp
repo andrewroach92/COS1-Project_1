@@ -255,8 +255,9 @@ void CampMap::interactRestCabin()
 	std::cout << "\n=== REST CABIN ===\n";
 	std::cout << "1. Rest & Restore Full Party HP\n";
 	std::cout << "2. Use Healing Potion on Active Partner (You have: " << m_player.getPotionCount() << ")\n";
-	std::cout << "3. Switch Active Partner\n";
-	std::cout << "4. Leave Cabin\n";
+	std::cout << "3. Buy Healing Potion (15 Gold each | You have: " << m_player.getGold() << "G)\n";
+	std::cout << "4. Switch Active Partner\n";
+	std::cout << "5. Leave Cabin\n";
 
 	int choice = InputHelper::getInt("Choose action", 1, 4);
 	if(choice == 1)
@@ -273,6 +274,21 @@ void CampMap::interactRestCabin()
 		InputHelper::pauseScreen();
 	}
 	else if (choice == 3)
+	{
+		if (m_player.spendGold(15))
+		{
+			m_player.addPotions(1);
+			std::cout << "Bought 1 Healing Potion! (Total: " << m_player.getPotionCount() << ")\n";
+			m_statusMessage = "Bought a Healing Potion at the Rest Cabin.";
+		}
+		else 
+		{
+			std::cout << "[!] Not enough Gold! Win battles to earn more Gold.\n";
+			m_statusMessage = "Not enough Gold for a potion.";
+		}
+		InputHelper::pauseScreen();
+	}
+	else if (choice == 4)
 	{
 		std::cout << "\n";
 		m_player.displayParty();
