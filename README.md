@@ -38,4 +38,8 @@ Overview – I finished creating the battle system this week. It wasn't a lot of
   Next Steps – For the final week, I aim to create an evolution station and implement evolution art for each established creature. A save/load option at the beginning of the game to allow individuals to come back to a previous game. I would like to create even more creatures, which is where Christopher's suggestion may come in handy for me. And lastly, I aim to do the final rubric and debug audit to ensure accurate and precise coding.
 
 Week 4
-My final stand up...
+
+Overview – What did you accomplish this past week? I implemented the evolution system and created additional creatures to choose from. I also implemented a "shiny" rare creature as a possible run-in in the wilds. I updated the how-to-play page and how to get potions. I finished everything I set out to do at the beginning of the week. 
+Project Wrap-Up – What did you finish, polish, or improve before submitting your final project? I made sure all of the code ran as it should, and no loops were found when running the full gaming system. I made sure to keep everything organized and found that all of my code flows smoothly from one area to the next. 
+Challenges – What obstacles did you face, and how did you overcome them? I had challenges making a way for the ability to gain potions and ensuring the evolution system didn't crash once a creature makes it to a certain level. I just made sure to write my code clearly and did a constant check for bugs and code errors. 
+Biggest Takeaway – Looking back, what was the most valuable thing you learned during this course? Learning how to efficiently use GitHub and the structure of a brand-new project.Future Development – If you continued this project after the course, what would you build or improve next? Improvement on game balance and "shiny variants" for creatures. Possibly continue to slowly add more creatures.
