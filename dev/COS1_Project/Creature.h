@@ -34,6 +34,8 @@ private:
 
 	void levelUp();
 
+	void checkEvolution();
+
 public:
 	Creature(std::string name, std::string species, std::string element, int maxHp, int attack, int defense, int speed, std::vector<Move> moves);
 
