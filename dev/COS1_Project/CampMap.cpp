@@ -1,6 +1,7 @@
 #include "CampMap.h"
 #include "InputHelper.h"
 #include "BattleSystem.h"
+#include "SaveManager.h"
 #include <iostream>
 #include <cctype>
 #include <cstdlib>
@@ -91,7 +92,7 @@ void CampMap::render() const
 	}
 	std::cout << "\n------------------------------------------------------\n";
 	std::cout << "\n LEGEND: [@] You  [F] Feed  [T] Train  [R] Rest  [W] Wild\n";
-	std::cout << "\n KEYS:   [W/A/S/D] Move  [C] Status Card  [Q] Main Menu\n";
+	std::cout << "\n KEYS:   [W/A/S/D] Move  [C] Status Card [V] Save [Q] Main Menu\n";
 	std::cout << "\n------------------------------------------------------\n";
 	std::cout << " > " << m_statusMessage << "\n";
 }
@@ -103,6 +104,19 @@ void CampMap::handleMovement(char key)
 	if (upperKey == 'Q')
 	{
 		m_inCamp = false;
+		return;
+	}
+
+	if (upperKey == 'V')
+	{
+		if (SaveManager::saveGame(m_player))
+		{
+			m_statusMessage = "Game saved successfully to savegame.txt!";
+		}
+		else
+		{
+			m_statusMessage = "Failed to save game!";
+		}
 		return;
 	}
 
@@ -241,8 +255,9 @@ void CampMap::interactRestCabin()
 	std::cout << "\n=== REST CABIN ===\n";
 	std::cout << "1. Rest & Restore Full Party HP\n";
 	std::cout << "2. Use Healing Potion on Active Partner (You have: " << m_player.getPotionCount() << ")\n";
-	std::cout << "3. Switch Active Partner\n";
-	std::cout << "4. Leave Cabin\n";
+	std::cout << "3. Buy Healing Potion (15 Gold each | You have: " << m_player.getGold() << "G)\n";
+	std::cout << "4. Switch Active Partner\n";
+	std::cout << "5. Leave Cabin\n";
 
 	int choice = InputHelper::getInt("Choose action", 1, 4);
 	if(choice == 1)
@@ -259,6 +274,21 @@ void CampMap::interactRestCabin()
 		InputHelper::pauseScreen();
 	}
 	else if (choice == 3)
+	{
+		if (m_player.spendGold(15))
+		{
+			m_player.addPotions(1);
+			std::cout << "Bought 1 Healing Potion! (Total: " << m_player.getPotionCount() << ")\n";
+			m_statusMessage = "Bought a Healing Potion at the Rest Cabin.";
+		}
+		else 
+		{
+			std::cout << "[!] Not enough Gold! Win battles to earn more Gold.\n";
+			m_statusMessage = "Not enough Gold for a potion.";
+		}
+		InputHelper::pauseScreen();
+	}
+	else if (choice == 4)
 	{
 		std::cout << "\n";
 		m_player.displayParty();

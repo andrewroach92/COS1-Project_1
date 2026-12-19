@@ -2,6 +2,7 @@
 #include "AsciiArt.h"
 #include "InputHelper.h"
 #include "CampMap.h"
+#include"SaveManager.h"
 #include <iostream>
 
 
@@ -78,20 +79,49 @@ void GameMenu::startNewGame()
 void GameMenu::loadSavedGame()
 {
 	InputHelper::clearScreen();
-	std::cout << "=== LOADING YOUR WORLD ===\n\n";
-	std::cout << "[System] Looking for saved worlds\n";
-	std::cout << "[System] Week 4 Milestone\n";
-	InputHelper::pauseScreen();
+	std::cout << "=== LOAD SAVED GAME ===\n\n";
+
+	std::unique_ptr<Player> loaded = SaveManager::loadGame();
+	if (loaded != nullptr)
+	{
+		m_player = std::move(loaded);
+		std::cout << "Welcome back, Tamer " << m_player->getName() << "!\n";
+		m_player->displayParty();
+		InputHelper::pauseScreen("\nPress Enter to enter Tamer Haven Camp...");
+
+		CampMap camp(*m_player);
+		camp.run();
+	}
+	else
+	{
+		InputHelper::pauseScreen();
+	}
 }
 
 void GameMenu::showHowToPlay() const
 {
 	InputHelper::clearScreen();
-	std::cout << "=== HOW TO PLAY ===\n\n";
-	std::cout << "Explore the camp using W, A, S, D.\n";
-	std::cout << "Feed, Rest, and Train your creatures to boost its stats.\n";
-	std::cout << "Enter wild zones to battle creatures and earn XP!\n";
-	InputHelper::pauseScreen();
+	std::cout << "=========================================\n\n";
+	std::cout << "               HOW TO PLAY TAMER HAVEN         \n\n";
+	std::cout << "=========================================\n\n";
+
+	std::cout << "[CAMP CONTROLS]\n";
+	std::cout << "  W / A / S /D  - Walk around the Base Camp grid\n";
+	std::cout << "  C             - View active partner Status Card and Party\n";
+	std::cout << "  V             - Save your progress to savegame.txt\n";
+	std::cout << "  Q             - Return to the Main Menu\n\n";
+
+	std::cout << "[CAMP STATION]\n";
+	std::cout << "  [F] Feeding Station - Feed your creature or buy Creature Food\n";
+	std::cout << "  [T] Training Ground - Boost Attack, Defense, or Speed and earn XP\n";
+	std::cout << "  [R] Rest Cabin      - Heal your whole party or switch active partners\n";
+	std::cout << "  [W] Wild Grass      - Encounter wild creatures to battle or tame!\n\n";
+
+	std::cout << "[BATTLES AND TAMING]\n";
+	std::cout << "  - Elements: Fire beats Grass, Grass beats Water, Water beats Fire.\n";
+	std::cout << "  - Taming: Weaken wild creatures first, then offer Creature Food to recruit them!\n";
+
+	InputHelper::pauseScreen("\nPress Enter to return to the Main Menu...");
 }
 
 void GameMenu::run()

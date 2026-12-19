@@ -184,6 +184,11 @@ void BattleSystem::awardVictoryRewards(Creature& playerCreature)
 	std::cout << "Earned +" << goldReward << " Gold and +" << xpReward << " XP!\n";
 
 	m_player.addGold(goldReward);
+	if (std::rand() % 100 < 10) // 10% bounus drop chance for a potion
+	{
+		m_player.addPotions(1);
+		std::cout << "Lucky find! The wild creature dropped 1 Healing Potion!\n";
+	}
 	playerCreature.gainXp(xpReward);
 	InputHelper::pauseScreen();
 }
